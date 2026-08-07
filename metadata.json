@@ -1,0 +1,6 @@
+{
+  "name": "Menú Digital & Delivery - Burger Craft",
+  "description": "Catálogo virtual interactivo para hamburguesería con selección de consumo en local o pedido por WhatsApp, personalización de salsas y gestión de carrito.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
