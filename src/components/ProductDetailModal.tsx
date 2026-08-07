@@ -91,7 +91,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-[#141414] border border-white/15 rounded-3xl overflow-hidden text-white shadow-2xl max-h-[90vh] flex flex-col">
+      <div className="relative w-full max-w-lg bg-[#141414] border border-white/15 rounded-3xl overflow-hidden text-white shadow-2xl max-h-[90vh] flex flex-col animate-scaleIn">
         
         {/* Header Image */}
         <div className="relative h-56 sm:h-64 w-full shrink-0">

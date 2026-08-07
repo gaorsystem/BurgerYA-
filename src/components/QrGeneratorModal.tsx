@@ -40,7 +40,7 @@ export const QrGeneratorModal: React.FC<QrGeneratorModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="w-full max-w-md bg-[#141414] border border-white/15 rounded-3xl p-6 text-white shadow-2xl relative">
+      <div className="w-full max-w-md bg-[#141414] border border-white/15 rounded-3xl p-6 text-white shadow-2xl relative animate-scaleIn">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 bg-white/5 hover:bg-white/10 rounded-xl text-zinc-300 transition-colors cursor-pointer border border-white/10"
