@@ -138,7 +138,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/10">
+          <p className="text-sm sm:text-base text-zinc-300 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/10">
             {product.description}
           </p>
 
@@ -148,41 +148,51 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-base text-white flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[#FF4E00]" />
-                  <span>Elige tus Cremas & Salsas</span>
+                  <span>{orderMode === 'delivery' ? 'Elige tus Cremas & Salsas' : 'Cremas & Salsas Disponibles'}</span>
                 </h3>
                 <span className="text-xs text-[#FF4E00] font-bold bg-[#FF4E00]/15 px-2.5 py-0.5 rounded-full border border-[#FF4E00]/30">
                   Incluidas
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {AVAILABLE_SAUCES.map((sauce) => {
-                  const isChecked = selectedSauces.includes(sauce.name);
-                  return (
-                    <button
-                      key={sauce.id}
-                      type="button"
-                      onClick={() => toggleSauce(sauce.name)}
-                      className={`p-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer border ${
-                        isChecked
-                          ? 'bg-[#FF4E00]/20 text-white border-[#FF4E00] shadow-sm'
-                          : 'bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white'
-                      }`}
-                    >
-                      <span>{sauce.name}</span>
-                      <div
-                        className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
+              {orderMode === 'delivery' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {AVAILABLE_SAUCES.map((sauce) => {
+                    const isChecked = selectedSauces.includes(sauce.name);
+                    return (
+                      <button
+                        key={sauce.id}
+                        type="button"
+                        onClick={() => toggleSauce(sauce.name)}
+                        className={`p-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer border ${
                           isChecked
-                            ? 'bg-[#FF4E00] text-white font-bold'
-                            : 'border border-zinc-600'
+                            ? 'bg-[#FF4E00]/20 text-white border-[#FF4E00] shadow-sm'
+                            : 'bg-white/5 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white'
                         }`}
                       >
-                        {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                        <span>{sauce.name}</span>
+                        <div
+                          className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors ${
+                            isChecked
+                              ? 'bg-[#FF4E00] text-white font-bold'
+                              : 'border border-zinc-600'
+                          }`}
+                        >
+                          {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {AVAILABLE_SAUCES.map((sauce) => (
+                    <span key={sauce.id} className="bg-white/5 border border-white/10 text-zinc-300 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium">
+                      {sauce.name}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -192,60 +202,75 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-base text-white flex items-center gap-2">
                   <Flame className="w-4 h-4 text-[#FF4E00]" />
-                  <span>Agrega un Topping Extra</span>
+                  <span>{orderMode === 'delivery' ? 'Agrega un Topping Extra' : 'Toppings Extras Disponibles'}</span>
                 </h3>
                 <span className="text-xs text-zinc-400">Opcional</span>
               </div>
 
-              <div className="space-y-2">
-                {AVAILABLE_EXTRAS.map((extra) => {
-                  const isSelected = selectedExtras.some((e) => e.id === extra.id);
-                  return (
-                    <button
-                      key={extra.id}
-                      type="button"
-                      onClick={() => toggleExtra(extra)}
-                      className={`w-full p-3 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer border ${
-                        isSelected
-                          ? 'bg-[#FF4E00]/20 text-white border-[#FF4E00] shadow-sm'
-                          : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10'
-                      }`}
-                    >
-                      <span className="font-semibold">{extra.name}</span>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#FF4E00]">
-                          +{currency} {extra.price.toFixed(2)}
-                        </span>
-                        <div
-                          className={`w-5 h-5 rounded-md flex items-center justify-center ${
-                            isSelected
-                              ? 'bg-[#FF4E00] text-white font-bold'
-                              : 'border border-zinc-600'
-                          }`}
-                        >
-                          {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+              {orderMode === 'delivery' ? (
+                <div className="space-y-2">
+                  {AVAILABLE_EXTRAS.map((extra) => {
+                    const isSelected = selectedExtras.some((e) => e.id === extra.id);
+                    return (
+                      <button
+                        key={extra.id}
+                        type="button"
+                        onClick={() => toggleExtra(extra)}
+                        className={`w-full p-3 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between transition-all cursor-pointer border ${
+                          isSelected
+                            ? 'bg-[#FF4E00]/20 text-white border-[#FF4E00] shadow-sm'
+                            : 'bg-white/5 text-zinc-300 border-white/10 hover:bg-white/10'
+                        }`}
+                      >
+                        <span className="font-semibold">{extra.name}</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-[#FF4E00]">
+                            +{currency} {extra.price.toFixed(2)}
+                          </span>
+                          <div
+                            className={`w-5 h-5 rounded-md flex items-center justify-center ${
+                              isSelected
+                                ? 'bg-[#FF4E00] text-white font-bold'
+                                : 'border border-zinc-600'
+                            }`}
+                          >
+                            {isSelected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                          </div>
                         </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {AVAILABLE_EXTRAS.map((extra) => (
+                    <div key={extra.id} className="p-2.5 rounded-xl text-xs sm:text-sm font-medium flex items-center justify-between bg-white/5 text-zinc-300 border border-white/10">
+                      <span className="font-semibold">{extra.name}</span>
+                      <span className="text-xs font-bold text-[#FF4E00]">
+                        +{currency} {extra.price.toFixed(2)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
-          {/* Special instructions / Notes */}
-          <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
-              Observaciones especiales (opcional):
-            </label>
-            <input
-              type="text"
-              placeholder="Ej: Sin cebolla, carne término medio, bien cocido..."
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              className="w-full bg-zinc-900 border border-white/15 text-white rounded-xl py-2.5 px-3.5 text-xs sm:text-sm focus:outline-none focus:border-[#FF4E00] placeholder-zinc-500"
-            />
-          </div>
+          {/* Special instructions / Notes (Only in Delivery) */}
+          {orderMode === 'delivery' && (
+            <div className="space-y-2">
+              <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400">
+                Observaciones especiales (opcional):
+              </label>
+              <input
+                type="text"
+                placeholder="Ej: Sin cebolla, carne término medio, bien cocido..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="w-full bg-zinc-900 border border-white/15 text-white rounded-xl py-2.5 px-3.5 text-xs sm:text-sm focus:outline-none focus:border-[#FF4E00] placeholder-zinc-500"
+              />
+            </div>
+          )}
         </div>
 
         {/* Modal Sticky Footer */}

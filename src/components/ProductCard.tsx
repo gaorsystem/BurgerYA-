@@ -80,7 +80,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             </h3>
           </div>
 
-          <p className="text-xs sm:text-sm text-zinc-400 line-clamp-2 leading-relaxed mb-3">
+          <p className="text-sm sm:text-base text-zinc-400 line-clamp-2 leading-relaxed mb-3">
             {product.description}
           </p>
         </div>
