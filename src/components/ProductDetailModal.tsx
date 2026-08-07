@@ -9,7 +9,8 @@ import {
   Utensils, 
   Flame, 
   Info,
-  Sparkles
+  Sparkles,
+  ClipboardList
 } from 'lucide-react';
 import { 
   Product, 
@@ -271,58 +272,38 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               />
             </div>
           )}
-        </div>
+                  </div>
 
         {/* Modal Sticky Footer */}
         <div className="p-4 sm:p-5 bg-zinc-900/90 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
-          {orderMode === 'delivery' ? (
-            <>
-              {/* Quantity Stepper */}
-              <div className="flex items-center gap-3 bg-zinc-950 border border-white/15 rounded-2xl p-1.5 shadow-inner">
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="w-8 text-center font-black text-lg text-white">
-                  {quantity}
-                </span>
-                <button
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
+          <div className="flex items-center gap-3 bg-zinc-950 border border-white/15 rounded-2xl p-1.5 shadow-inner">
+            <button
+              onClick={() => setQuantity(Math.max(1, quantity - 1))}
+              className="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+            <span className="w-8 text-center font-black text-lg text-white">
+              {quantity}
+            </span>
+            <button
+              onClick={() => setQuantity(quantity + 1)}
+              className="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </div>
 
-              {/* Action Button */}
-              <button
-                onClick={handleAdd}
-                className="w-full sm:w-auto flex-1 py-3.5 px-6 bg-[#FF4E00] hover:bg-[#e04400] text-white font-black rounded-2xl text-sm sm:text-base transition-all shadow-[0_0_20px_rgba(255,78,0,0.4)] active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span>
-                  Añadir al Pedido ({currency} {grandTotal.toFixed(2)})
-                </span>
-              </button>
-            </>
-          ) : (
-            <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300">
-                <Utensils className="w-5 h-5 text-[#FF4E00] shrink-0" />
-                <span>El mozo se acercará a tu mesa para tomar tu pedido.</span>
-              </div>
-              <button
-                onClick={onClose}
-                className="w-full sm:w-auto py-3 px-6 bg-[#FF4E00] hover:bg-[#e04400] text-white font-bold rounded-2xl text-xs sm:text-sm transition-all shadow-[0_0_15px_rgba(255,78,0,0.4)] active:scale-95 cursor-pointer"
-              >
-                Volver a la carta
-              </button>
-            </div>
-          )}
+          <button
+            onClick={handleAdd}
+            className="w-full sm:w-auto flex-1 py-3.5 px-6 bg-[#FF4E00] hover:bg-[#e04400] text-white font-black rounded-2xl text-sm sm:text-base transition-all shadow-[0_0_20px_rgba(255,78,0,0.4)] active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+          >
+            {orderMode === 'delivery' ? <ShoppingBag className="w-5 h-5" /> : <ClipboardList className="w-5 h-5" />}
+            <span>
+              {orderMode === 'delivery' ? 'Añadir al Pedido' : 'Anotar en Mi Lista'} ({currency} {grandTotal.toFixed(2)})
+            </span>
+          </button>
         </div>
-
       </div>
     </div>
   );

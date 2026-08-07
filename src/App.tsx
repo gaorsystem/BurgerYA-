@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ShoppingBag, Store, Bike, ChevronRight, Utensils, Sparkles, AlertCircle } from 'lucide-react';
+import { ShoppingBag, Store, Bike, ChevronRight, Utensils, Sparkles, AlertCircle, ClipboardList } from 'lucide-react';
 import { 
   OrderMode, 
   Category, 
@@ -286,20 +286,20 @@ export default function App() {
         )}
       </main>
 
-      {/* Floating Sticky Cart Bar at bottom when items present (Only in delivery mode) */}
-      {orderMode === 'delivery' && cartItems.length > 0 && (
+      {/* Floating Sticky Cart Bar at bottom when items present */}
+      {cartItems.length > 0 && (
         <div className="fixed bottom-4 left-4 right-4 z-30 max-w-2xl mx-auto animate-bounceIn">
           <div className="bg-[#FF4E00] hover:bg-[#e04400] text-white p-3.5 sm:p-4 rounded-2xl border border-white/20 shadow-[0_10px_30px_rgba(255,78,0,0.5)] flex items-center justify-between gap-3 backdrop-blur-md">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-black/40 flex items-center justify-center text-white font-extrabold text-sm relative">
-                <ShoppingBag className="w-5 h-5" />
+                {orderMode === 'local' ? <ClipboardList className="w-5 h-5" /> : <ShoppingBag className="w-5 h-5" />}
                 <span className="absolute -top-1.5 -right-1.5 bg-white text-[#FF4E00] text-xs w-5 h-5 rounded-full flex items-center justify-center font-black">
                   {totalCartCount}
                 </span>
               </div>
               <div>
                 <span className="text-xs text-white/80 uppercase tracking-wider font-semibold block">
-                  Tu Pedido Acumulado
+                  {orderMode === 'local' ? 'Mi Lista de Pedido' : 'Tu Pedido Acumulado'}
                 </span>
                 <span className="text-lg sm:text-xl font-black text-white">
                   {config.currency} {totalCartPrice.toFixed(2)}
@@ -311,7 +311,7 @@ export default function App() {
               onClick={() => setIsCartOpen(true)}
               className="px-5 py-2.5 bg-white text-[#FF4E00] hover:bg-zinc-100 font-black text-xs sm:text-sm rounded-xl transition-all shadow-lg active:scale-95 flex items-center gap-1.5 cursor-pointer"
             >
-              <span>Ver Carrito</span>
+              <span>{orderMode === 'local' ? 'Ver Lista' : 'Ver Carrito'}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>

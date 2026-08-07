@@ -9,7 +9,8 @@ import {
   QrCode, 
   Settings, 
   ArrowLeft,
-  UtensilsCrossed 
+  UtensilsCrossed,
+  ClipboardList
 } from 'lucide-react';
 import { OrderMode, BusinessConfig } from '../types';
 
@@ -146,30 +147,29 @@ export const Header: React.FC<HeaderProps> = ({
               <Settings className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            {/* Shopping Cart Trigger (only in delivery mode) */}
-            {orderMode === 'delivery' ? (
-              <button
-                onClick={onOpenCart}
-                className="relative p-2.5 bg-[#FF4E00] hover:bg-[#e04400] text-white rounded-xl transition-transform active:scale-95 cursor-pointer shadow-[0_0_20px_rgba(255,78,0,0.4)] border border-white/20 flex items-center gap-2 font-bold"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span className="font-extrabold text-xs sm:text-sm hidden xs:inline">Mi Pedido</span>
-                {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 bg-white text-[#FF4E00] font-black text-xs w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#0F0F0F] shadow-lg animate-bounce">
-                    {cartCount}
-                  </span>
-                )}
-              </button>
-            ) : (
-              <button
-                onClick={onOpenWelcome}
-                className="p-2.5 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white rounded-xl transition-all cursor-pointer border border-white/10 flex items-center gap-2 font-semibold text-xs sm:text-sm"
-              >
-                <Bike className="w-4 h-4 text-[#FF4E00]" />
-                <span className="hidden xs:inline">Pedir Delivery</span>
-              </button>
-            )}
-
+            {/* Shopping Cart / Notes Trigger */}
+            <button
+              onClick={onOpenCart}
+              className={`relative p-2.5 rounded-xl transition-transform active:scale-95 cursor-pointer border flex items-center gap-2 font-bold ${
+                orderMode === 'delivery'
+                  ? 'bg-[#FF4E00] hover:bg-[#e04400] text-white border-white/20 shadow-[0_0_20px_rgba(255,78,0,0.4)]'
+                  : 'bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border-white/10'
+              }`}
+            >
+              {orderMode === 'delivery' ? (
+                <ShoppingBag className={`w-5 h-5 ${cartCount > 0 ? '' : ''}`} />
+              ) : (
+                <ClipboardList className={`w-5 h-5 ${cartCount > 0 ? 'text-[#FF4E00]' : ''}`} />
+              )}
+              <span className="font-extrabold text-xs sm:text-sm hidden xs:inline">
+                {orderMode === 'delivery' ? 'Mi Pedido' : 'Mi Lista'}
+              </span>
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 bg-white text-[#FF4E00] font-black text-xs w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#0F0F0F] shadow-lg animate-bounce">
+                  {cartCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
