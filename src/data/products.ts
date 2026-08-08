@@ -3,7 +3,7 @@ import { Product, ExtraOption, SauceOption, BusinessConfig } from '../types';
 export const DEFAULT_BUSINESS_CONFIG: BusinessConfig = {
   name: 'Burger Craft',
   subtitle: 'Fuego & Carbón Burguer Studio',
-  phoneWhatsApp: '51987654321',
+  phoneWhatsApp: '51944894541',
   deliveryFee: 5.00,
   currency: 'S/',
   theme: 'emerald',

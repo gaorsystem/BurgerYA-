@@ -47,7 +47,14 @@ export default function App() {
   const [config, setConfig] = useState<BusinessConfig>(() => {
     try {
       const saved = localStorage.getItem('burger_craft_config');
-      return saved ? JSON.parse(saved) : DEFAULT_BUSINESS_CONFIG;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.phoneWhatsApp === '51987654321' || !parsed.phoneWhatsApp) {
+          parsed.phoneWhatsApp = '51944894541';
+        }
+        return parsed;
+      }
+      return DEFAULT_BUSINESS_CONFIG;
     } catch {
       return DEFAULT_BUSINESS_CONFIG;
     }

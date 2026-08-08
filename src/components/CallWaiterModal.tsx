@@ -36,7 +36,10 @@ export const CallWaiterModal: React.FC<CallWaiterModalProps> = ({
       `Por favor acercarse a la mesa. ¡Gracias!`;
 
     const encodedText = encodeURIComponent(message);
-    const cleanPhone = config.phoneWhatsApp.replace(/\D/g, '');
+    let cleanPhone = config.phoneWhatsApp.replace(/\D/g, '');
+    if (cleanPhone.length === 9) {
+      cleanPhone = '51' + cleanPhone;
+    }
     const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedText}`;
 
     window.open(whatsappUrl, '_blank');
