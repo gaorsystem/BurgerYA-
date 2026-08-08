@@ -189,7 +189,123 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <span>Seguir agregando productos</span>
           </button>
 
-          {cartItems.length === 0 ? (
+          {formSubmitted ? (
+            <div className="py-8 text-center space-y-6 animate-fadeIn">
+              <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center mx-auto text-emerald-400 shadow-[0_0_30px_rgba(16,185,129,0.4)]">
+                <CheckCircle2 className="w-10 h-10" />
+              </div>
+
+              <div>
+                <span className="inline-block px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs rounded-full mb-2">
+                  ✓ Pedido enviado a WhatsApp
+                </span>
+                <h3 className="text-2xl font-black text-white">¡Gracias por tu pedido!</h3>
+                <p className="text-xs sm:text-sm text-zinc-300 mt-2 max-w-xs mx-auto leading-relaxed">
+                  Tu solicitud ha sido redirigida exitosamente. En breve nuestro equipo confirmará tu pedido por WhatsApp.
+                </p>
+              </div>
+
+              <div className="p-4 bg-zinc-900/90 border border-white/10 rounded-2xl text-left space-y-2.5 text-xs text-zinc-300 shadow-lg">
+                <div className="flex justify-between font-extrabold text-white text-sm border-b border-white/10 pb-2">
+                  <span>Resumen del Pedido</span>
+                  <span className="text-[#FF4E00]">{config.currency} {grandTotal.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-400">Cliente:</span>
+                  <span className="font-semibold text-white">{customer.name}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-zinc-400">Teléfono:</span>
+                  <span className="font-semibold text-white">{customer.phone}</span>
+                </div>
+                {isDelivery ? (
+                  <div className="flex justify-between">
+                    <span className="text-zinc-400">Entrega:</span>
+                    <span className="font-semibold text-white">Delivery ({customer.address})</span>
+                  </div>
+                ) : (
+                  <div className="flex justify-between">
+                    <span className="text-zinc-400">Atención:</span>
+                    <span className="font-semibold text-white">Recojo en Tienda</span>
+                  </div>
+                )}
+                <div className="flex justify-between">
+                  <span className="text-zinc-400">Método de pago:</span>
+                  <span className="font-semibold text-white">{customer.paymentMethod}</span>
+                </div>
+              </div>
+
+              <div className="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    let message = `🍔 *¡NUEVO PEDIDO - ${config.name.toUpperCase()}!*\n`;
+                    message += `----------------------------------\n`;
+                    message += `👤 *Cliente:* ${customer.name}\n`;
+                    message += `📞 *Teléfono:* ${customer.phone}\n`;
+                    if (orderMode === 'local') {
+                      message += `🍽️ *Consumo:* En Local (${customer.tableNumber || tableNumber})\n`;
+                    } else {
+                      message += `🛵 *Modalidad:* ${isDelivery ? 'Delivery a Domicilio' : 'Recojo en Tienda'}\n`;
+                      if (isDelivery) {
+                        message += `📍 *Dirección:* ${customer.address}\n`;
+                        if (customer.reference) message += `🏡 *Referencia:* ${customer.reference}\n`;
+                      }
+                    }
+                    message += `💳 *Método de Pago:* ${customer.paymentMethod}\n\n`;
+                    message += `📋 *DETALLE DEL PEDIDO (${cartItems.length} items):*\n`;
+                    cartItems.forEach((item, index) => {
+                      const itemTotal = (item.unitTotalPrice * item.quantity).toFixed(2);
+                      message += `\n*${index + 1}. ${item.quantity}x ${item.product.name}* - ${config.currency} ${itemTotal}\n`;
+                      if (item.options.sauces.length > 0) {
+                        message += `   • Salsas: ${item.options.sauces.join(', ')}\n`;
+                      }
+                      if (item.options.extras.length > 0) {
+                        const extrasStr = item.options.extras
+                          .map((e) => `${e.name} (+${config.currency}${e.price})`)
+                          .join(', ');
+                        message += `   • Extras: ${extrasStr}\n`;
+                      }
+                      if (item.options.notes) {
+                        message += `   • Observación: "${item.options.notes}"\n`;
+                      }
+                    });
+                    message += `\n----------------------------------\n`;
+                    message += `💵 *Subtotal:* ${config.currency} ${subtotal.toFixed(2)}\n`;
+                    if (isDelivery) {
+                      message += `🚚 *Envío Delivery:* ${config.currency} ${deliveryFee.toFixed(2)}\n`;
+                    }
+                    message += `💰 *TOTAL A PAGAR:* ${config.currency} ${grandTotal.toFixed(2)}\n`;
+                    if (customer.notes) {
+                      message += `\n📝 *Notas del Pedido:* ${customer.notes}\n`;
+                    }
+                    message += `\n¡Muchas gracias por su preferencia! 🍔🔥`;
+
+                    const encodedText = encodeURIComponent(message);
+                    let cleanPhone = config.phoneWhatsApp.replace(/\D/g, '');
+                    if (cleanPhone.length === 9) cleanPhone = '51' + cleanPhone;
+                    window.open(`https://wa.me/${cleanPhone}?text=${encodedText}`, '_blank');
+                  }}
+                  className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(37,211,102,0.3)] active:scale-95"
+                >
+                  <Send className="w-4 h-4 fill-current" />
+                  <span>Reabrir WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClearCart();
+                    setFormSubmitted(false);
+                    onClose();
+                  }}
+                  className="w-full py-3 px-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-sm transition-colors border border-white/10 cursor-pointer"
+                >
+                  Entendido / Realizar nuevo pedido
+                </button>
+              </div>
+            </div>
+          ) : cartItems.length === 0 ? (
             <div className="py-12 text-center text-zinc-400 flex flex-col items-center justify-center space-y-3">
               <div className="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
                 {orderMode === 'delivery' ? <ShoppingBag className="w-8 h-8 opacity-50" /> : <ClipboardList className="w-8 h-8 opacity-50" />}
